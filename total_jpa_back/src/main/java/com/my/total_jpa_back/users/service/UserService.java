@@ -1,5 +1,6 @@
 package com.my.total_jpa_back.users.service;
 
+import com.my.total_jpa_back.common.dto.PageResponse;
 import com.my.total_jpa_back.common.exception.UserNotFoundException;
 import com.my.total_jpa_back.users.dto.UserCreateRequest;
 import com.my.total_jpa_back.users.dto.UserResponse;
@@ -7,6 +8,8 @@ import com.my.total_jpa_back.users.dto.UserUpdateRequest;
 import com.my.total_jpa_back.users.entity.Users;
 import com.my.total_jpa_back.users.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -45,5 +48,17 @@ public class UserService {
     public void delete(Long id) {
         Users user = userRepository.findById(id).orElseThrow(()->new UserNotFoundException());
         userRepository.delete(user);
+    }
+
+    // page 정보를 가져올 서비스
+    // page -> DTO 변환
+    @Transactional(readOnly = true)
+    public PageResponse<UserResponse> findPage(Pageable pageable) {
+        // 페이징 정보를 이용해서 검색해오기
+        Page<Users> users = userRepository.findAll(pageable);
+
+        // ResponseUserDTO 변환
+        Page<UserResponse> response = users.map(user -> UserResponse.from(user));
+        return new PageResponse<>(response);
     }
 }
