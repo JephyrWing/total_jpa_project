@@ -17,6 +17,7 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api")
+//@CrossOrigin(origins = "http://localhost:3000") // 해당 주소에서의 api 접근을 허용
 public class UserController {
     private final UserRepository userRepository;
     private final UserService userService;
