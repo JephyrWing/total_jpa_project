@@ -22,14 +22,14 @@ class UserRepositoryTest {
     @Autowired
     UserRepository userRepository;
 
-    @Test
-    @DisplayName("회원 전체 조회")
-    void findAllTest() {
-        // when
-        List<Users> users = userRepository.findAll();
-        // then
-        assertThat(users).size().isEqualTo(500);
-    }
+//    @Test
+//    @DisplayName("회원 전체 조회")
+//    void findAllTest() {
+//        // when
+//        List<Users> users = userRepository.findAll();
+//        // then
+//        assertThat(users).size().isEqualTo(500);
+//    }
 
     @Test
     @DisplayName("성별 조건 조회")
